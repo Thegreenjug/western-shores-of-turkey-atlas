@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An interactive chapter-by-chapter atlas for John Freely's The Western Shores of Turkey.">
+    <title>The Western Shores of Turkey — Interactive Atlas</title>
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="vendor/nouislider/nouislider.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="dependency-alert" class="startup-alert" hidden></div>
+    <main id="app">
+        <header id="header">
+            <div class="title-block">
+                <p class="eyebrow">John Freely's coastal journey</p>
+                <h1>The Western Shores of Turkey</h1>
+                <p class="subtitle">Dardanelles to Antioch · Interactive chapter atlas</p>
+            </div>
+            <div class="header-tools" aria-label="Atlas controls">
+                <label class="search-field">
+                    <span class="sr-only">Search places</span>
+                    <input id="site-search" type="search" placeholder="Search place, theme, or chapter" autocomplete="off">
+                </label>
+                <button id="fit-visible-btn" class="tool-btn" type="button">Fit places</button>
+                <button id="reset-btn-top" class="tool-btn strong" type="button">Reset</button>
+            </div>
+            <div class="header-stats" aria-live="polite">
+                <span><strong id="site-count">0/0</strong> places</span>
+                <span><strong id="chapter-count">23</strong> chapters</span>
+                <span><strong id="region-count">0</strong> regions</span>
+            </div>
+        </header>
+
+        <section id="map-container" aria-label="Interactive map and place browser">
+            <div id="map" aria-label="Map of western and southern Turkey"></div>
+
+            <aside id="filters" class="panel controls-panel">
+                <div class="panel-heading">
+                    <div><p class="panel-kicker">Explore by</p><h2>Map layers</h2></div>
+                    <button id="filters-toggle" class="mobile-toggle" type="button" aria-expanded="true">Hide</button>
+                </div>
+                <div id="filter-content">
+                    <fieldset>
+                        <legend>Journey regions</legend>
+                        <div id="region-filters" class="filter-grid"></div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Place character</legend>
+                        <div id="type-filters" class="filter-grid compact"></div>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Overlays</legend>
+                        <label class="filter-item"><input id="route-toggle" type="checkbox" checked><span class="route-swatch"></span><span>Freely's journey</span></label>
+                        <label class="filter-item"><input id="labels-toggle" type="checkbox" checked><span class="label-swatch">Aa</span><span>Place labels</span></label>
+                    </fieldset>
+                    <fieldset>
+                        <legend>Place names</legend>
+                        <div class="segmented" role="group" aria-label="Place-name mode">
+                            <button class="name-btn active" data-mode="ancient" type="button">Ancient</button>
+                            <button class="name-btn" data-mode="modern" type="button">Modern</button>
+                        </div>
+                    </fieldset>
+                </div>
+            </aside>
+
+            <aside id="site-list-panel" class="panel list-panel">
+                <div class="panel-heading">
+                    <div><p class="panel-kicker">Book index</p><h2>Places</h2></div>
+                    <span><strong id="visible-count">0</strong> visible</span>
+                </div>
+                <div id="site-list"></div>
+            </aside>
+
+            <aside id="info-panel" class="panel info-panel" aria-live="polite">
+                <button id="close-panel" class="close-btn" type="button" aria-label="Close place details">×</button>
+                <div id="info-content">
+                    <p class="empty-icon">⌖</p>
+                    <p class="hint">Choose a marker or a place from the index to open its story.</p>
+                </div>
+            </aside>
+        </section>
+
+        <section id="journey" aria-label="Chapter range controls">
+            <div class="journey-heading">
+                <div>
+                    <p class="panel-kicker">Read the landscape</p>
+                    <h2 id="current-leg">The complete journey</h2>
+                </div>
+                <p id="chapter-display">Chapters 1–23</p>
+            </div>
+            <div id="chapter-slider"></div>
+            <div id="leg-labels" aria-hidden="true">
+                <span data-leg="1">Northern Gate</span>
+                <span data-leg="2">Ionian Heartland</span>
+                <span data-leg="3">Caria</span>
+                <span data-leg="4">Lycia</span>
+                <span data-leg="5">Pamphylia & Cilicia</span>
+            </div>
+            <div class="playback-controls">
+                <button id="play-btn" type="button" aria-label="Play chapter journey">▶ <span>Play journey</span></button>
+                <button id="reset-btn" type="button" aria-label="Show all chapters">↺ <span>All chapters</span></button>
+            </div>
+        </section>
+    </main>
+
+    <script src="vendor/leaflet/leaflet.js"></script>
+    <script src="vendor/nouislider/nouislider.min.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
